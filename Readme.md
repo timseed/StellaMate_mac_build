@@ -4,11 +4,15 @@ A Mac/Linux/QT6 replacement for solve-field
 
 ## Source Code 
 
+Firstly you will need to source code for this, from the following GitHub location.
+
 [https://github.com/rlancaste/stellarsolver](https://github.com/rlancaste/stellarsolver) 
+
+The developer (NOT ME), indicates they have prebuilt PKG files for the Mac, so you may want to try those. I however like building code on my own machine....
 
 I do have QT6 and XCode already installed - so there may be some extra "discovery" for people who do not have a development environment.
 
-I am building using a Mac M2-Silicon. 
+I am building using a Mac M2-Silicon; December 2025.
 
 ## Mods 
 
@@ -23,6 +27,8 @@ to
 
 **set(CMAKE_OSX_DEPLOYMENT_TARGET "14.0" CACHE STRING "" FORCE)**
 
+
+
 ## Build the Library and Flags 
 
 ```bash
@@ -32,7 +38,10 @@ cmake -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=RelWithDebInfo -DUSE_
 
 so **make -j 4** and **make install** 
 
-That is the Library Build
+That is the Library Build.
+
+There are a few QT5 -> QT6 deprication warnings but nothing that looks too serious. So I ignored them and carried on.
+
 
 ## Build the App 
 
@@ -44,6 +53,8 @@ cmake -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=RelWithDebInfo -DUSE_
 ```
 
 Now those with sharp eyes will have noticed that this is the same set of commands. I suspect the CMakeFiles.txt is checking if the library is there the first time; If missing it needs to build the library. The 2nd time - it finds the library - so it creates the Application. Very clever use of cmake. 
+
+
 
 # I have the App now what ?
 
@@ -64,6 +75,8 @@ First this looks great - but how does it perform ??
 We need to do only a few small steps.
 
 ## Index Files
+
+I am making the assumption you know what **IndexFiles** are... A super easy way of getting them is using Kstars (again I am assuming you know how to do this).
 
 I have the index files I need for my Scope/CCD Combination downloaded in a folder called **~/Dev/Astro/Index_Files**; I used this in the **astronomy.cfg** setup with the *solve-field* setup I am currently using. 
 
@@ -142,3 +155,5 @@ Try it ... you have nothing to loose.
 ### Caveat
 
 I am not a developer of this software, I may be telling you to go about things incorrectly.
+
+
